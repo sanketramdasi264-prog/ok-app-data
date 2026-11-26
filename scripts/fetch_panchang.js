@@ -115,21 +115,195 @@ const dinvisheshData = {
   "26-12-2026": "अखुरथ संकष्टी चतुर्थी"
 };
 
-
 const marathiMapping = {
     tithi: { "Pratipada": "प्रतिपदा", "Dvitiya": "द्वितीया", "Tritiya": "तृतीया", "Chaturthi": "चतुर्थी", "Panchami": "पंचमी", "Shashthi": "षष्ठी", "Shashti": "षष्ठी", "Saptami": "सप्तमी", "Ashtami": "अष्टमी", "Navami": "नवमी", "Dashami": "दशमी", "Ekadashi": "एकादशी", "Dvadashi": "द्वादशी", "Dwadashi": "द्वादशी", "Trayodashi": "त्रयोदशी", "Chaturdashi": "चतुर्दशी", "Purnima": "पौर्णिमा", "Poornima": "पौर्णिमा", "Amavasya": "अमावस्या" },
     paksha: { "Shukla": "शुक्ल", "Krishna": "कृष्ण", "Bright": "शुक्ल", "Dark": "कृष्ण" },
     nakshatra: { "Ashvini": "अश्विनी", "Ashwini": "अश्विनी", "Bharani": "भरणी", "Krittika": "कृत्तिका", "Rohini": "रोहिणी", "Mrigashirsha": "मृगशीर्ष", "Ardra": "आर्द्रा", "Aridra": "आर्द्रा", "Punarvasu": "पुनर्वसू", "Pushya": "पुष्य", "Ashlesha": "आश्लेषा", "Magha": "मघा", "Purva Phalguni": "पूर्वा फाल्गुनी", "Poorva Phalguni": "पूर्वा फाल्गुनी", "Uttara Phalguni": "उत्तरा फाल्गुनी", "Hasta": "हस्त", "Chitra": "चित्रा", "Svati": "स्वाती", "Swati": "स्वाती", "Vishakha": "विशाखा", "Anuradha": "अनुराधा", "Jyeshtha": "ज्येष्ठा", "Jyeshta": "ज्येष्ठा", "Mula": "मूळ", "Moola": "मूळ", "Purva Ashadha": "पूर्वाषाढा", "Poorva Ashadha": "पूर्वाषाढा", "Uttara Ashadha": "उत्तराषाढा", "Uttarasadha": "उत्तराषाढा", "Shravana": "श्रवण", "Dhanishta": "धनिष्ठा", "Shatabhisha": "शततारका", "Satabisha": "शततारका", "Purva Bhadrapada": "पूर्वा भाद्रपदा", "Poorva Bhadrapada": "पूर्वा भाद्रपदा", "Uttara Bhadrapada": "उत्तरा भाद्रपदा", "Revati": "रेवती" },
-    yog: { "Sukarma": "सुकर्मा", "Dhriti": "धृती", "Shula": "शूल", "Soola": "शूल", "Ganda": "गंड", "Vriddhi": "वृद्धी", "Vriddha": "वृद्धी", "Dhruva": "ध्रुव", "Vyagatha": "व्याघात", "Harshana": "हर्षण", "Vajra": "वज्र", "Siddhi": "सिद्धी", "Vyatipata": "व्यतीपात", "Variyana": "वरीयान", "Variyan": "वरीयान", "Parigha": "परिघ", "Shiva": "शिव", "Siva": "शिव", "Siddha": "सिद्ध", "Sadhya": "साध्य", "Shubha": "शुभ", "Subha": "शुभ", "Shukla": "शुक्ल", "Brahma": "ब्रह्म", "Indra": "इंद्र", "Vaidhriti": "वैधृती", "Vishkambha": "विष्कंभ", "Priti": "प्रीती", "Ayushmana": "आयुष्मान", "Ayushman": "आयुष्मान", "Saubhagya": "सौभाग्य", "Shobhana": "शोभन", "Sobhana": "शोभन", "Atiganda": "अतिगंड" },
-    karan: { "Bava": "बव", "Bhav": "बव", "Balava": "बालव", "Baalav": "बालव", "Kaulava": "कौलव", "Kolav": "कौलव", "Taitila": "तैतिल", "Tetil": "तैतिल", "Gara": "गरज", "Gar": "गरज", "Vanija": "वणिज", "Vanij": "वणिज", "Vishti": "भद्रा", "Shakuni": "शकुनी", "Sakuni": "शकुनी", "Chatushpada": "चतुष्पाद", "Naga": "नाग", "Naaga": "नाग", "Kinstughna": "किंस्तुघ्न", "Kintudhhana": "किंस्तुघ्न" },
+    yog: {
+        "Vishkambha": "विष्कंभ", "Vishkumbha": "विष्कंभ", "Vishkambh": "विष्कंभ",
+        "Priti": "प्रीती", "Preeti": "प्रीती",
+        "Ayushmana": "आयुष्मान", "Ayushman": "आयुष्मान",
+        "Saubhagya": "सौभाग्य", "Soubhagya": "सौभाग्य",
+        "Shobhana": "शोभन", "Sobhana": "शोभन", "Shobhan": "शोभन",
+        "Atiganda": "अतिगंड", "Atigand": "अतिगंड",
+        "Sukarma": "सुकर्मा", "Sukarman": "सुकर्मा",
+        "Dhriti": "धृती", "Dhrithi": "धृती",
+        "Shula": "शूल", "Soola": "शूल", "Shoola": "शूल", "Sula": "शूल",
+        "Ganda": "गंड", "Gand": "गंड",
+        "Vriddhi": "वृद्धी", "Vriddha": "वृद्धी", "Vridhi": "वृद्धी",
+        "Dhruva": "ध्रुव", "Dhruv": "ध्रुव",
+        "Vyaghata": "व्याघात", "Vyagatha": "व्याघात", "Vyaghat": "व्याघात", "Vyaghatha": "व्याघात",
+        "Harshana": "हर्षण", "Harshan": "हर्षण",
+        "Vajra": "वज्र", "Vajr": "वज्र",
+        "Siddhi": "सिद्धी", "Sidhi": "सिद्धी",
+        "Vyatipata": "व्यतीपात", "Vyatipat": "व्यतीपात", "Vyathipatha": "व्यतीपात",
+        "Variyana": "वरीयान", "Variyan": "वरीयान", "Variyaan": "वरीयान",
+        "Parigha": "परिघ", "Parigh": "परिघ",
+        "Shiva": "शिव", "Siva": "शिव", "Shiv": "शिव",
+        "Siddha": "सिद्ध", "Sidha": "सिद्ध",
+        "Sadhya": "साध्य", "Saadhya": "साध्य",
+        "Shubha": "शुभ", "Subha": "शुभ", "Shubh": "शुभ",
+        "Shukla": "शुक्ल", "Sukla": "शुक्ल",
+        "Brahma": "ब्रह्म", "Brahm": "ब्रह्म",
+        "Indra": "इंद्र", "Indr": "इंद्र",
+        "Vaidhriti": "वैधृती", "Vaidhrithi": "वैधृती", "Vaidhruti": "वैधृती"
+    },
+    karan: {
+        "Bava": "बव", "Bhav": "बव", "Bav": "बव",
+        "Balava": "बालव", "Baalav": "बालव", "Balav": "बालव",
+        "Kaulava": "कौलव", "Kolav": "कौलव", "Kaulav": "कौलव",
+        "Taitila": "तैतिल", "Tetil": "तैतिल", "Taitil": "तैतिल", "Taitula": "तैतिल",
+        "Gara": "गरज", "Gar": "गरज", "Garaja": "गरज", "Garaj": "गरज",
+        "Vanija": "वणिज", "Vanij": "वणिज", "Vanik": "वणिज",
+        "Vishti": "भद्रा", "Visti": "भद्रा", "Bhadra": "भद्रा",
+        "Shakuni": "शकुनी", "Sakuni": "शकुनी",
+        "Chatushpada": "चतुष्पाद", "Chatushpad": "चतुष्पाद", "Chatuspada": "चतुष्पाद",
+        "Naga": "नाग", "Naaga": "नाग", "Nag": "नाग",
+        "Kinstughna": "किंस्तुघ्न", "Kimstughna": "किंस्तुघ्न", "Kintudhhana": "किंस्तुघ्न", "Kintughna": "किंस्तुघ्न"
+    },
     rashi: { "Aries": "मेष", "Taurus": "वृषभ", "Gemini": "मिथुन", "Cancer": "कर्क", "Leo": "सिंह", "Virgo": "कन्या", "Libra": "तूळ", "Scorpio": "वृश्चिक", "Sagittarius": "धनु", "Capricorn": "मकर", "Aquarius": "कुंभ", "Pisces": "मीन" },
     weekdays: { "Sunday": "रविवार", "Monday": "सोमवार", "Tuesday": "मंगळवार", "Wednesday": "बुधवार", "Thursday": "गुरुवार", "Friday": "शुक्रवार", "Saturday": "शनिवार" },
-    lunarMonth: { "Chaitra": "चैत्र", "Vaishakha": "वैशाख", "Jyeshtha": "ज्येष्ठ", "Ashadha": "आषाढ", "Shravana": "श्रावण", "Bhadrapada": "भाद्रपद", "Bhaadrapada": "भाद्रपद", "Ashvina": "आश्विन", "Ashwin": "आश्विन", "Kartika": "कार्तिक", "Margashirsha": "मार्गशीर्ष", "Pausha": "पौष", "Magha": "माघ", "Phalguna": "फाल्गुन" }
+    lunarMonth: { "Chaitra": "चैत्र", "Vaishakha": "वैशाख", "Vaishakh": "वैशाख", "Jyeshtha": "ज्येष्ठ", "Jyeshta": "ज्येष्ठ", "Ashadha": "आषाढ", "Ashada": "आषाढ", "Shravana": "श्रावण", "Shravan": "श्रावण", "Bhadrapada": "भाद्रपद", "Bhaadrapada": "भाद्रपद", "Ashvina": "आश्विन", "Ashwin": "आश्विन", "Kartika": "कार्तिक", "Kartik": "कार्तिक", "Margashirsha": "मार्गशीर्ष", "Margasirsha": "मार्गशीर्ष", "Pausha": "पौष", "Paush": "पौष", "Magha": "माघ", "Magh": "माघ", "Phalguna": "फाल्गुन", "Phalgun": "फाल्गुन" }
 };
 
 const nakshatraArr = ["अश्विनी", "भरणी", "कृत्तिका", "रोहिणी", "मृगशीर्ष", "आर्द्रा", "पुनर्वसू", "पुष्य", "आश्लेषा", "मघा", "पूर्वा फाल्गुनी", "उत्तरा फाल्गुनी", "हस्त", "चित्रा", "स्वाती", "विशाखा", "अनुराधा", "ज्येष्ठा", "मूळ", "पूर्वाषाढा", "उत्तराषाढा", "श्रवण", "धनिष्ठा", "शततारका", "पूर्वा भाद्रपदा", "उत्तरा भाद्रपदा", "रेवती"];
 const yogArr = ["विष्कंभ", "प्रीती", "आयुष्मान", "सौभाग्य", "शोभन", "अतिगंड", "सुकर्मा", "धृती", "शूल", "गंड", "वृद्धी", "ध्रुव", "व्याघात", "हर्षण", "वज्र", "सिद्धी", "व्यतीपात", "वरीयान", "परिघ", "शिव", "सिद्ध", "साध्य", "शुभ", "शुक्ल", "ब्रह्म", "इंद्र", "वैधृती"];
 const karanArr = ["बव", "बालव", "कौलव", "तैतिल", "गरज", "वणिज", "भद्रा", "शकुनी", "चतुष्पाद", "नाग", "किंस्तुघ्न"];
+
+// --- 60 Samvatsar Cycle (Prabhava to Kshaya) ---
+const samvatsarArr = [
+    "प्रभव", "विभव", "शुक्ल", "प्रमोद", "प्रजापती", "अंगिरा", "श्रीमुख", "भाव", "युवा", "धाता",
+    "ईश्वर", "बहुधान्य", "प्रमाथी", "विक्रम", "वृष", "चित्रभानू", "स्वभानू", "तारण", "पार्थिव", "व्यय",
+    "सर्वजित", "सर्वधारी", "विरोधी", "विकृती", "खर", "नंदन", "विजय", "जय", "मन्मथ", "दुर्मुख",
+    "हेमलंब", "विलंब", "विकारी", "शार्वरी", "प्लव", "शुभकृत", "शोभकृत", "क्रोधी", "विश्वावसू", "पराभव",
+    "प्लवंग", "कीलक", "सौम्य", "साधारण", "विरोधकृत", "परिधावी", "प्रमादी", "आनंद", "राक्षस", "नल",
+    "पिंगल", "कालयुक्त", "सिद्धार्थी", "रौद्र", "दुर्मती", "दुंदुभी", "रुधिरोद्गारी", "रक्ताक्षी", "क्रोधन", "क्षय"
+];
+
+function toMarathiDigits(num) {
+    const digits = ["०", "१", "२", "३", "४", "५", "६", "७", "८", "९"];
+    return String(num).replace(/\d/g, d => digits[Number(d)]);
+}
+
+// --- Automatic Shaka Samvat, Vikram Samvat & Samvatsar (Changes on Gudhi Padwa / Chaitra) ---
+function getSmartSamvatAndSamvatsar(dateObj, lunarMonthMarathi) {
+    const yyyy = dateObj.getUTCFullYear();
+    const mm = dateObj.getUTCMonth() + 1;
+    const dd = dateObj.getUTCDate();
+
+    const preNewYearMonths = ["मार्गशीर्ष", "पौष", "माघ", "फाल्गुन"];
+    let isBeforeGudhiPadwa = false;
+
+    if (mm <= 4) {
+        if (lunarMonthMarathi) {
+            isBeforeGudhiPadwa = preNewYearMonths.some(m => lunarMonthMarathi.includes(m));
+        } else {
+            isBeforeGudhiPadwa = (mm < 3) || (mm === 3 && dd < 22);
+        }
+    }
+
+    const shaka = isBeforeGudhiPadwa ? (yyyy - 79) : (yyyy - 78);
+    const vikram = shaka + 135;
+    let samvatsarIdx = (shaka + 11) % 60;
+    if (samvatsarIdx < 0) samvatsarIdx += 60;
+
+    return {
+        samvatsar: samvatsarArr[samvatsarIdx],
+        shaka_samvat: toMarathiDigits(shaka),
+        vikram_samvat: toMarathiDigits(vikram)
+    };
+}
+
+// --- Astronomical Sayana (Tropical) Sun Longitude for IST Date & Time ---
+function getSayanaSunLongitude(dateKey, timeStrIST = "06:30") {
+    const [yyyy, mm, dd] = dateKey.split('-').map(Number);
+    const timeParts = String(timeStrIST || "06:30").split(':').map(Number);
+    const hh = Number.isFinite(timeParts[0]) ? timeParts[0] : 6;
+    const mn = Number.isFinite(timeParts[1]) ? timeParts[1] : 30;
+
+    // Convert IST to UTC
+    const utcMs = Date.UTC(yyyy, mm - 1, dd, hh, mn, 0) - (5.5 * 60 * 60 * 1000);
+    const dt = new Date(utcMs);
+
+    let y = dt.getUTCFullYear();
+    let m = dt.getUTCMonth() + 1;
+    const d = dt.getUTCDate() + (dt.getUTCHours() + dt.getUTCMinutes() / 60 + dt.getUTCSeconds() / 3600) / 24;
+
+    if (m <= 2) {
+        y -= 1;
+        m += 12;
+    }
+
+    const A = Math.floor(y / 100);
+    const B = 2 - A + Math.floor(A / 4);
+    const jd = Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + B - 1524.5;
+
+    const T = (jd - 2451545.0) / 36525.0;
+    let L0 = (280.46646 + 36000.76983 * T + 0.0003032 * T * T) % 360;
+    if (L0 < 0) L0 += 360;
+
+    let M = (357.52911 + 35999.05029 * T - 0.0001537 * T * T) % 360;
+    if (M < 0) M += 360;
+    const MRad = M * Math.PI / 180;
+
+    const C =
+        (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(MRad) +
+        (0.019993 - 0.000101 * T) * Math.sin(2 * MRad) +
+        0.000289 * Math.sin(3 * MRad);
+
+    let trueLong = (L0 + C) % 360;
+    if (trueLong < 0) trueLong += 360;
+
+    const omega = (125.04 - 1934.136 * T) * Math.PI / 180;
+    let appLong = (trueLong - 0.00569 - 0.00478 * Math.sin(omega)) % 360;
+    if (appLong < 0) appLong += 360;
+
+    return appLong;
+}
+
+function getAyanAndRituFromLon(lon) {
+    const ayan = (lon >= 90 && lon < 270) ? "दक्षिणायन" : "उत्तरायण";
+    let ritu = "सौर हेमंत";
+
+    if (lon >= 270 && lon < 330) {
+        ritu = "सौर शिशिर";
+    } else if (lon >= 330 || lon < 30) {
+        ritu = "सौर वसंत";
+    } else if (lon >= 30 && lon < 90) {
+        ritu = "सौर ग्रीष्म";
+    } else if (lon >= 90 && lon < 150) {
+        ritu = "सौर वर्षा";
+    } else if (lon >= 150 && lon < 210) {
+        ritu = "सौर शरद";
+    } else {
+        ritu = "सौर हेमंत";
+    }
+
+    return { ayan, ritu };
+}
+
+// --- Date Panchang Next-Sunrise Sayana Logic (with Auto Transition Dinvishesh) ---
+function getDatePanchangAyanRitu(currentKey, currSunrise, nextKey, nextSunrise) {
+    const lonCurr = getSayanaSunLongitude(currentKey, currSunrise);
+    const lonNext = getSayanaSunLongitude(nextKey, nextSunrise);
+
+    const curr = getAyanAndRituFromLon(lonCurr);
+    const next = getAyanAndRituFromLon(lonNext);
+
+    const autoEvents = [];
+    if (next.ayan !== curr.ayan) {
+        autoEvents.push(next.ayan === "उत्तरायण" ? "उत्तरायणारंभ" : "दक्षिणायनारंभ");
+    }
+    if (next.ritu !== curr.ritu) {
+        autoEvents.push(`${next.ritu} ऋतू प्रारंभ`);
+    }
+
+    return {
+        ayan: next.ayan,
+        ritu: next.ritu,
+        autoEvents
+    };
+}
 
 function getSmartGuruRashi(dateObj) {
     const time = dateObj.getTime();
@@ -278,7 +452,7 @@ async function updatePanchang() {
     const offsets = [-1, 0, 1, 2]; // 4 days offset implementation
     let finalData = {};
 
-    const fetchOffsets = [-1, 0, 1, 2, 3]; // One extra day to evaluate moonrise timing
+    const fetchOffsets = [-1, 0, 1, 2, 3]; // One extra day to evaluate moonrise & next-sunrise ayan/ritu
 
     const allFetched = {};
     for (const offset of fetchOffsets) {
@@ -343,6 +517,26 @@ async function updatePanchang() {
         // Apply -7 minutes adjustment
         let adjustedMoonrise = subtractMinutes(rawFinalMoonrise, 7);
 
+        // Automatic Sunrise, Ayan, Saur Ritu & Transition Dinvishesh (Date Panchang Next-Sunrise Rule)
+        const currSunrise = formatTime(fa.sunrise) || "06:30";
+        const nextSunrise = (nxt && nxt.freeAstro && nxt.freeAstro.sunrise)
+            ? formatTime(nxt.freeAstro.sunrise)
+            : currSunrise;
+
+        const lunarMonthMarathi = translate("lunarMonth", fa.lunar_month?.name);
+        const samvatInfo = getSmartSamvatAndSamvatsar(dateObj, lunarMonthMarathi);
+        const ayanRituInfo = getDatePanchangAyanRitu(currentKey, currSunrise, nextKey, nextSunrise);
+
+        // Merge static dinvishesh with automatic Ayan/Ritu start events (no duplicates)
+        const baseDinVishesh = dinvisheshData[cur.formattedDate] || "";
+        const dinVisheshParts = baseDinVishesh ? [baseDinVishesh] : [];
+        for (const ev of ayanRituInfo.autoEvents) {
+            if (!baseDinVishesh.includes(ev)) {
+                dinVisheshParts.push(ev);
+            }
+        }
+        const finalDinVishesh = dinVisheshParts.join(", ");
+
         finalData[currentKey] = {
             "date": cur.formattedDate,
             "weekday": translate("weekdays", fa.weekday?.name),
@@ -362,25 +556,25 @@ async function updatePanchang() {
             "moon_rashi": translate("rashi", fa.request_time_panchang?.moon_sign?.name),
             "sun_rashi": translate("rashi", fa.request_time_panchang?.sun_sign?.name),
             "guru_rashi": getSmartGuruRashi(dateObj),
-            "lunar_month": translate("lunarMonth", fa.lunar_month?.name),
-            "samvatsar": "पराभव",
-            "shaka_samvat": "१९४८",
-            "vikram_samvat": "२०८३",
-            "ayan": "दक्षिणायन",
-            "ritu": "शरद",
-            "sunrise": formatTime(fa.sunrise) || "06:30",
+            "lunar_month": lunarMonthMarathi,
+            "samvatsar": samvatInfo.samvatsar,
+            "shaka_samvat": samvatInfo.shaka_samvat,
+            "vikram_samvat": samvatInfo.vikram_samvat,
+            "ayan": ayanRituInfo.ayan,
+            "ritu": ayanRituInfo.ritu,
+            "sunrise": currSunrise,
             "sunset": formatTime(fa.sunset) || "18:20",
             "moonrise": adjustedMoonrise,
             "moonset": "", 
             "rahukaal": `${formatTime(fa.rahu_kalam?.start)} ते ${formatTime(fa.rahu_kalam?.end)}`,
-            "din_vishesh": dinvisheshData[cur.formattedDate] || "",
+            "din_vishesh": finalDinVishesh,
             "location": "Mumbai",
             "is_manual_override": false
         };
     }
 
     fs.writeFileSync(PANCHANG_FILE, JSON.stringify(finalData, null, 2), 'utf8');
-    console.log("- 7 मिनिटे आणि संपूर्ण दिनविशेषासह पंचांग अपडेट झाले!");
+    console.log("Automatic Saur Ritu, Ayan, Samvatsar, Shaka-Vikram ani Dinvishesh sah Panchang update zale!");
 }
 
 updatePanchang();
