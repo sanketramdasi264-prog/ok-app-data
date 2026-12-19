@@ -29,6 +29,7 @@
     "moonrise": "13:06",
     "moonset": "",
     "rahukaal": "11:12 ते 12:34",
+    "agnivas": "12:19 नंतर",
     "din_vishesh": "",
     "location": "Mumbai",
     "is_manual_override": false
@@ -63,6 +64,7 @@
     "moonrise": "13:44",
     "moonset": "",
     "rahukaal": "09:50 ते 11:13",
+    "agnivas": "नाही",
     "din_vishesh": "",
     "location": "Mumbai",
     "is_manual_override": false
@@ -97,6 +99,7 @@
     "moonrise": "14:26",
     "moonset": "",
     "rahukaal": "16:43 ते 18:05",
+    "agnivas": "नाही",
     "din_vishesh": "मोक्षदा एकादशी, वैकुंठ एकादशी, गीता जयंती",
     "location": "Mumbai",
     "is_manual_override": false
@@ -131,6 +134,7 @@
     "moonrise": "15:16",
     "moonset": "",
     "rahukaal": "08:29 ते 09:51",
+    "agnivas": "संपूर्ण दिवस",
     "din_vishesh": "सोम प्रदोष व्रत, उत्तरायणारंभ, सौर शिशिर ऋतू प्रारंभ",
     "location": "Mumbai",
     "is_manual_override": false
