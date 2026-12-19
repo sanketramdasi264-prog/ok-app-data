@@ -221,7 +221,6 @@ function getSayanaSunLongitude(dateKey, timeStrIST = "06:30") {
     const hh = Number.isFinite(timeParts[0]) ? timeParts[0] : 6;
     const mn = Number.isFinite(timeParts[1]) ? timeParts[1] : 30;
 
-    // Convert IST to UTC
     const utcMs = Date.UTC(yyyy, mm - 1, dd, hh, mn, 0) - (5.5 * 60 * 60 * 1000);
     const dt = new Date(utcMs);
 
@@ -303,6 +302,134 @@ function getDatePanchangAyanRitu(currentKey, currSunrise, nextKey, nextSunrise) 
         ritu: next.ritu,
         autoEvents
     };
+}
+
+// --- Date Panchang Aligned Daytime Agnivas Logic ---
+function toPanchangMinutes(timeStr) {
+    if (!timeStr || !String(timeStr).includes(':')) return null;
+    const parts = String(timeStr).trim().split(':');
+    const h = parseInt(parts[0], 10);
+    const m = parseInt(parts[1], 10);
+    if (isNaN(h) || isNaN(m)) return null;
+    return ((h < 5) ? (h + 24) : h) * 60 + m;
+}
+
+function formatMinutesToHHMM(totalMins) {
+    const h = Math.floor(totalMins / 60);
+    const m = totalMins % 60;
+    return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+}
+
+function subtractTimeInterval(intervals, blockStart, blockEnd) {
+    if (blockStart === null || blockEnd === null || blockEnd <= blockStart) return intervals;
+    const result = [];
+    for (const [s, e] of intervals) {
+        if (blockEnd <= s || blockStart >= e) {
+            result.push([s, e]);
+        } else {
+            if (s < blockStart) result.push([s, blockStart]);
+            if (e > blockEnd) result.push([blockEnd, e]);
+        }
+    }
+    return result;
+}
+
+function calculateAgnivas({ weekday, paksha, tithi, tithiEnd, tithiNext, sunrise, sunset, yog, yogEnd, yogNext, karan, karanEnd, karanNext, karan2End }) {
+    const tithiNumMap = {
+        "प्रतिपदा": 1, "द्वितीया": 2, "तृतीया": 3, "चतुर्थी": 4, "पंचमी": 5,
+        "षष्ठी": 6, "सप्तमी": 7, "अष्टमी": 8, "नवमी": 9, "दशमी": 10,
+        "एकादशी": 11, "द्वादशी": 12, "त्रयोदशी": 13, "चतुर्दशी": 14,
+        "पौर्णिमा": 15, "अमावस्या": 30
+    };
+    const weekdayNumMap = {
+        "रविवार": 1, "सोमवार": 2, "मंगळवार": 3, "बुधवार": 4,
+        "गुरुवार": 5, "शुक्रवार": 6, "शनिवार": 7
+    };
+
+    const varNum = weekdayNumMap[weekday];
+    if (!varNum || !tithi || !tithiNumMap[tithi]) return "नाही";
+
+    const getTithiNum = (tName, pName) => {
+        if (tName === "पौर्णिमा") return 15;
+        if (tName === "अमावस्या") return 30;
+        const base = tithiNumMap[tName];
+        if (!base) return null;
+        return pName === "शुक्ल" ? base : base + 15;
+    };
+
+    const isPrithviAgnivas = (tNum) => {
+        if (tNum === null) return false;
+        const rem = (tNum + varNum + 1) % 4;
+        return rem === 0 || rem === 3;
+    };
+
+    const srMins = toPanchangMinutes(sunrise) ?? 390;
+    const ssMins = toPanchangMinutes(sunset) ?? 1080;
+    const tEndMins = toPanchangMinutes(tithiEnd);
+
+    const t1Num = getTithiNum(tithi, paksha);
+    const nextPaksha = (tithi === "पौर्णिमा" || tithi === "अमावस्या")
+        ? (paksha === "शुक्ल" ? "कृष्ण" : "शुक्ल")
+        : paksha;
+    const t2Num = tithiNext ? getTithiNum(tithiNext, nextPaksha) : null;
+
+    const a1 = isPrithviAgnivas(t1Num);
+    const a2 = isPrithviAgnivas(t2Num);
+
+    // Step 1: Daytime window [sunrise, sunset] based on Tithi + Weekday formula
+    let intervals = [];
+    if (tEndMins === null || tEndMins >= ssMins) {
+        if (a1) intervals.push([srMins, ssMins]);
+    } else if (tEndMins <= srMins) {
+        if (a2) intervals.push([srMins, ssMins]);
+    } else {
+        if (a1 && a2) intervals.push([srMins, ssMins]);
+        else if (a1) intervals.push([srMins, tEndMins]);
+        else if (a2) intervals.push([tEndMins, ssMins]);
+    }
+
+    // Step 2: Exclude Mahapat Yogas (Vyatipat & Vaidhriti)
+    const badYogs = new Set(["व्यतीपात", "वैधृती"]);
+    const yEndMins = toPanchangMinutes(yogEnd);
+    if (badYogs.has(yog)) {
+        const blockEnd = Math.min(yEndMins ?? ssMins, ssMins);
+        intervals = subtractTimeInterval(intervals, srMins, blockEnd);
+    }
+    if (badYogs.has(yogNext) && yEndMins !== null && yEndMins < ssMins) {
+        intervals = subtractTimeInterval(intervals, Math.max(yEndMins, srMins), ssMins);
+    }
+
+    // Step 3: Exclude Bhadra (Vishti Karan)
+    const kEndMins = toPanchangMinutes(karanEnd);
+    if (karan === "भद्रा") {
+        const blockEnd = Math.min(kEndMins ?? ssMins, ssMins);
+        intervals = subtractTimeInterval(intervals, srMins, blockEnd);
+    }
+    if (karanNext === "भद्रा" && kEndMins !== null && kEndMins < ssMins) {
+        let k2EndMins = toPanchangMinutes(karan2End);
+        if (k2EndMins === null) {
+            k2EndMins = (tEndMins !== null && tEndMins > kEndMins) ? tEndMins : ssMins;
+        }
+        intervals = subtractTimeInterval(intervals, Math.max(kEndMins, srMins), Math.min(k2EndMins, ssMins));
+    }
+
+    // Remove negligible slivers (< 5 mins)
+    intervals = intervals.filter(([s, e]) => (e - s) >= 5);
+    if (intervals.length === 0) return "नाही";
+
+    if (intervals.length === 1) {
+        const [s, e] = intervals[0];
+        if (s <= srMins && e >= ssMins) return "संपूर्ण दिवस";
+        if (s <= srMins) return `${formatMinutesToHHMM(e)} पर्यंत`;
+        if (e >= ssMins) return `${formatMinutesToHHMM(s)} नंतर`;
+        return `${formatMinutesToHHMM(s)} ते ${formatMinutesToHHMM(e)}`;
+    }
+
+    return intervals.map(([s, e]) => {
+        if (s <= srMins) return `${formatMinutesToHHMM(e)} पर्यंत`;
+        if (e >= ssMins) return `${formatMinutesToHHMM(s)} नंतर`;
+        return `${formatMinutesToHHMM(s)} ते ${formatMinutesToHHMM(e)}`;
+    }).join(", ");
 }
 
 function getSmartGuruRashi(dateObj) {
@@ -487,8 +614,22 @@ async function updatePanchang() {
 
         const fa = cur.freeAstro;
         const karanObj = (fa.karanas && fa.karanas.length > 0) ? fa.karanas[0] : null;
+        const karan2Obj = (fa.karanas && fa.karanas.length > 1) ? fa.karanas[1] : null;
 
-        let currentTithi = translate("tithi", fa.tithi?.name);
+        const weekdayMarathi = translate("weekdays", fa.weekday?.name);
+        const pakshaMarathi = translate("paksha", fa.tithi?.paksha);
+        const currentTithi = translate("tithi", fa.tithi?.name);
+        const tithiEnd = formatTime(fa.tithi?.ends_at);
+        const tithiNext = getNextTithi(currentTithi, pakshaMarathi);
+
+        const yogMarathi = translate("yog", fa.yoga?.name);
+        const yogEnd = formatTime(fa.yoga?.ends_at);
+        const yogNext = getNextItem(yogMarathi, yogArr);
+
+        const karanMarathi = translate("karan", karanObj?.name);
+        const karanEnd = formatTime(karanObj?.ends_at);
+        const karanNext = getNextItem(karanMarathi, karanArr);
+        const karan2End = formatTime(karan2Obj?.ends_at);
         
         let rawFinalMoonrise = "";
         if (cur.finalMoonrise && fa.sunrise) {
@@ -517,8 +658,9 @@ async function updatePanchang() {
         // Apply -7 minutes adjustment
         let adjustedMoonrise = subtractMinutes(rawFinalMoonrise, 7);
 
-        // Automatic Sunrise, Ayan, Saur Ritu & Transition Dinvishesh (Date Panchang Next-Sunrise Rule)
+        // Automatic Sunrise, Sunset, Ayan, Saur Ritu & Transition Dinvishesh (Date Panchang Next-Sunrise Rule)
         const currSunrise = formatTime(fa.sunrise) || "06:30";
+        const currSunset = formatTime(fa.sunset) || "18:20";
         const nextSunrise = (nxt && nxt.freeAstro && nxt.freeAstro.sunrise)
             ? formatTime(nxt.freeAstro.sunrise)
             : currSunrise;
@@ -526,6 +668,24 @@ async function updatePanchang() {
         const lunarMonthMarathi = translate("lunarMonth", fa.lunar_month?.name);
         const samvatInfo = getSmartSamvatAndSamvatsar(dateObj, lunarMonthMarathi);
         const ayanRituInfo = getDatePanchangAyanRitu(currentKey, currSunrise, nextKey, nextSunrise);
+
+        // Automatic Date Panchang Aligned Agnivas
+        const agnivas = calculateAgnivas({
+            weekday: weekdayMarathi,
+            paksha: pakshaMarathi,
+            tithi: currentTithi,
+            tithiEnd,
+            tithiNext,
+            sunrise: currSunrise,
+            sunset: currSunset,
+            yog: yogMarathi,
+            yogEnd,
+            yogNext,
+            karan: karanMarathi,
+            karanEnd,
+            karanNext,
+            karan2End
+        });
 
         // Merge static dinvishesh with automatic Ayan/Ritu start events (no duplicates)
         const baseDinVishesh = dinvisheshData[cur.formattedDate] || "";
@@ -539,20 +699,20 @@ async function updatePanchang() {
 
         finalData[currentKey] = {
             "date": cur.formattedDate,
-            "weekday": translate("weekdays", fa.weekday?.name),
+            "weekday": weekdayMarathi,
             "tithi": currentTithi,
-            "tithi_end": formatTime(fa.tithi?.ends_at),
-            "tithi_next": getNextTithi(currentTithi, translate("paksha", fa.tithi?.paksha)),
-            "paksha": translate("paksha", fa.tithi?.paksha),
+            "tithi_end": tithiEnd,
+            "tithi_next": tithiNext,
+            "paksha": pakshaMarathi,
             "nakshatra": translate("nakshatra", fa.nakshatra?.name),
             "nakshatra_end": formatTime(fa.nakshatra?.ends_at),
             "nakshatra_next": getNextItem(translate("nakshatra", fa.nakshatra?.name), nakshatraArr),
-            "yog": translate("yog", fa.yoga?.name),
-            "yog_time": formatTime(fa.yoga?.ends_at),
-            "yog_next": getNextItem(translate("yog", fa.yoga?.name), yogArr),
-            "karan": translate("karan", karanObj?.name),
-            "karan_end": formatTime(karanObj?.ends_at),
-            "karan_next": getNextItem(translate("karan", karanObj?.name), karanArr),
+            "yog": yogMarathi,
+            "yog_time": yogEnd,
+            "yog_next": yogNext,
+            "karan": karanMarathi,
+            "karan_end": karanEnd,
+            "karan_next": karanNext,
             "moon_rashi": translate("rashi", fa.request_time_panchang?.moon_sign?.name),
             "sun_rashi": translate("rashi", fa.request_time_panchang?.sun_sign?.name),
             "guru_rashi": getSmartGuruRashi(dateObj),
@@ -563,10 +723,11 @@ async function updatePanchang() {
             "ayan": ayanRituInfo.ayan,
             "ritu": ayanRituInfo.ritu,
             "sunrise": currSunrise,
-            "sunset": formatTime(fa.sunset) || "18:20",
+            "sunset": currSunset,
             "moonrise": adjustedMoonrise,
             "moonset": "", 
             "rahukaal": `${formatTime(fa.rahu_kalam?.start)} ते ${formatTime(fa.rahu_kalam?.end)}`,
+            "agnivas": agnivas,
             "din_vishesh": finalDinVishesh,
             "location": "Mumbai",
             "is_manual_override": false
@@ -574,7 +735,7 @@ async function updatePanchang() {
     }
 
     fs.writeFileSync(PANCHANG_FILE, JSON.stringify(finalData, null, 2), 'utf8');
-    console.log("Automatic Saur Ritu, Ayan, Samvatsar, Shaka-Vikram ani Dinvishesh sah Panchang update zale!");
+    console.log("Automatic Agnivas, Saur Ritu, Ayan, Samvatsar, Shaka-Vikram ani Dinvishesh sah Panchang update zale!");
 }
 
 updatePanchang();
